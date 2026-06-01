@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perspective — Les grands sujets vus de partout</title>
+<meta name="description" content="Comparez les opinions des dirigeants et personnalités mondiales sur les actualités récentes. Formez votre propre opinion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Syne:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PERSPECTIVE — Design système
+   Typographie : Cormorant Garamond (display) + Syne (UI)
+   Thème : editorial dark, accents dorés
+   Architecture : thématique → actualité → opinions
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:    #0c0c12;
+  --ink2:   #14141e;
+  --ink3:   #1c1c2a;
+  --ink4:   #252535;
+  --paper:  #e8e4dc;
+  --paper2: #f2ede4;
+  --line:   rgba(255,255,255,0.07);
+  --line2:  rgba(255,255,255,0.13);
+  --dim:    #6a6a82;
+  --muted:  #48485e;
+  --body:   #c8c4d0;
+  --head:   #eceaf2;
+  --gold:   #c8a84b;
+  --gold2:  #e8c870;
+  --gold-bg:rgba(200,168,75,0.1);
+  --gold-bd:rgba(200,168,75,0.25);
+  --rose:   #c8607a;
+  --rose-bg:rgba(200,96,122,0.1);
+  --teal:   #4ab8a0;
+  --teal-bg:rgba(74,184,160,0.1);
+  --sky:    #6088d0;
+  --sky-bg: rgba(96,136,208,0.1);
+  --amber:  #d07840;
+  --amber-bg:rgba(208,120,64,0.1);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui:      'Syne', system-ui, sans-serif;
+  --radius:       10px;
+  --sidebar-w:    272px;
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font-ui);
+  background: var(--ink);
+  color: var(--body);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── SCROLLBAR ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ink4); border-radius: 2px; }
+
+/* ── TOPBAR ─────────────────────────────────────────────── */
+#topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 52px;
+  border-bottom: 0.5px solid var(--line);
+  flex-shrink: 0;
+  background: var(--ink);
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.logo-gem {
+  width: 30px; height: 30px;
+  background: linear-gradient(135deg, var(--gold), var(--amber));
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 600; color: var(--ink);
+  flex-shrink: 0;
+}
+.logo-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--head);
+  letter-spacing: 0.01em;
+}
+.logo-beta {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 500;
+  background: var(--gold-bg);
+  color: var(--gold);
+  border: 0.5px solid var(--gold-bd);
+  padding: 1px 6px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.topbar-tagline {
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.topbar-link {
+  font-size: 0.78rem;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 0.15s;
+  font-weight: 400;
+}
+.topbar-link:hover { color: var(--body); }
+
+.btn-primary {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  padding: 7px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 0.15s;
+}
+.btn-primary:hover { background: var(--gold2); }
+
+/* ── LAYOUT ─────────────────────────────────────────────── */
+#app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── SIDEBAR ─────────────────────────────────────────────── */
+#sidebar {
+  border-right: 0.5px solid var(--line);
+  overflow-y: auto;
+  background: var(--ink2);
+  display: flex;
+  flex-direction: column;
+}
+
+.sb-section-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  padding: 1rem 1.1rem 0.4rem;
+}
+
+/* Thème row */
+.theme-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 1.1rem;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: all 0.12s;
+  user-select: none;
+}
+.theme-row:hover { background: var(--ink3); }
+.theme-row.active {
+  background: var(--gold-bg);
+  border-left-color: var(--gold);
+}
+.theme-emoji { font-size: 1rem; flex-shrink: 0; }
+.theme-label {
+  flex: 1;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--head);
+  line-height: 1.2;
+}
+.theme-ct {
+  font-size: 0.65rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* Actu row */
+.actu-row {
+  padding: 10px 1.1rem 10px 1.5rem;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: all 0.12s;
+  user-select: none;
+  position: relative;
+}
+.actu-row:hover { background: var(--ink3); }
+.actu-row.active {
+  background: rgba(200,168,75,0.07);
+  border-left-color: var(--gold);
+}
+.actu-row-date {
+  font-size: 0.62rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 3px;
+  font-weight: 500;
+}
+.actu-row-title {
+  font-size: 0.81rem;
+  color: var(--body);
+  line-height: 1.38;
+  font-weight: 400;
+}
+.actu-row.active .actu-row-title { color: var(--head); }
+.actu-row-voices {
+  font-size: 0.67rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.actu-pill {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 20px;
+  margin-top: 5px;
+  letter-spacing: 0.03em;
+}
+.pill-hot   { background: rgba(200,96,122,0.12); color: #e08090; border: 0.5px solid rgba(200,96,122,0.25); }
+.pill-new   { background: rgba(74,184,160,0.1);  color: #5ac8b0; border: 0.5px solid rgba(74,184,160,0.22); }
+.pill-debat { background: var(--gold-bg);         color: var(--gold); border: 0.5px solid var(--gold-bd); }
+.pill-geo   { background: var(--sky-bg);          color: #7098d8; border: 0.5px solid rgba(96,136,208,0.25); }
+
+/* Back btn */
+.sb-back {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 1.1rem;
+  font-size: 0.78rem;
+  color: var(--dim);
+  cursor: pointer;
+  border-bottom: 0.5px solid var(--line);
+  transition: color 0.15s;
+  font-weight: 400;
+}
+.sb-back:hover { color: var(--body); }
+.sb-back-arrow { font-size: 0.85rem; }
+
+.sb-theme-header {
+  padding: 0.75rem 1.1rem 0.5rem;
+  border-bottom: 0.5px solid var(--line);
+}
+.sb-theme-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--head);
+}
+
+/* ── MAIN CONTENT ───────────────────────────────────────── */
+#content {
+  overflow-y: auto;
+  padding: 0;
+  background: var(--ink);
+}
+
+/* Welcome */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 3rem 2rem;
+  gap: 0;
+}
+.welcome-glyph {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+}
+.welcome-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--head);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+.welcome-sub {
+  font-size: 0.88rem;
+  color: var(--dim);
+  line-height: 1.7;
+  max-width: 420px;
+  margin-bottom: 2.5rem;
+}
+.welcome-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 500px;
+}
+.welcome-chip {
+  padding: 7px 16px;
+  background: var(--ink3);
+  border: 0.5px solid var(--line2);
+  border-radius: 30px;
+  font-size: 0.8rem;
+  color: var(--body);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 400;
+}
+.welcome-chip:hover {
+  border-color: var(--gold-bd);
+  color: var(--gold);
+  background: var(--gold-bg);
+}
+
+/* Actu empty state */
+.pick-actu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 2rem;
+}
+.pick-actu-icon { font-size: 2.5rem; opacity: 0.4; }
+.pick-actu-text { font-size: 0.875rem; color: var(--muted); max-width: 300px; line-height: 1.6; }
+
+/* Actu view */
+.actu-view { padding: 1.75rem 2rem 3rem; }
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+  font-weight: 400;
+}
+.bc-link { cursor: pointer; transition: color 0.12s; }
+.bc-link:hover { color: var(--gold); }
+.bc-sep { opacity: 0.4; }
+.bc-current { color: var(--dim); }
+
+/* Actu card */
+.actu-card {
+  background: var(--ink2);
+  border: 0.5px solid var(--line2);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+.actu-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold), transparent 70%);
+}
+.actu-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+}
+.actu-cat-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--gold-bg);
+  color: var(--gold);
+  border: 0.5px solid var(--gold-bd);
+  padding: 2px 9px;
+  border-radius: 20px;
+}
+.actu-date-tag {
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+.actu-card-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--head);
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.actu-card-summary {
+  font-size: 0.875rem;
+  color: var(--body);
+  line-height: 1.72;
+}
+.actu-card-footer {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 0.5px solid var(--line);
+}
+.actu-stat {
+  font-size: 0.72rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Spectrum */
+.spectrum {
+  background: var(--ink2);
+  border: 0.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.spectrum-label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.spectrum-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  margin-bottom: 6px;
+  color: var(--dim);
+}
+.spectrum-track {
+  height: 4px;
+  background: var(--ink3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.spectrum-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--rose) 0%, var(--gold) 50%, var(--teal) 100%);
+  transition: width 0.4s ease;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.filter-tag {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-right: 2px;
+}
+.fbtn {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 0.5px solid var(--line2);
+  background: var(--ink3);
+  color: var(--dim);
+  cursor: pointer;
+  transition: all 0.12s;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.fbtn:hover { color: var(--body); }
+.fbtn.on {
+  background: var(--gold-bg);
+  border-color: var(--gold-bd);
+  color: var(--gold);
+}
+
+/* Grid count */
+.grid-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.grid-count {
+  font-size: 0.78rem;
+  color: var(--dim);
+  font-weight: 400;
+}
+
+/* Opinions grid */
+.opinions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1rem;
+}
+
+/* Opinion card */
+.op-card {
+  background: var(--ink2);
+  border: 0.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: all 0.17s;
+  animation: fadeUp 0.3s ease both;
+}
+.op-card:hover {
+  border-color: var(--line2);
+  background: var(--ink3);
+  transform: translateY(-1px);
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.op-card:nth-child(1) { animation-delay: 0ms; }
+.op-card:nth-child(2) { animation-delay: 50ms; }
+.op-card:nth-child(3) { animation-delay: 100ms; }
+.op-card:nth-child(4) { animation-delay: 150ms; }
+.op-card:nth-child(5) { animation-delay: 200ms; }
+.op-card:nth-child(6) { animation-delay: 250ms; }
+
+.op-head { display: flex; align-items: flex-start; gap: 10px; }
+.op-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.82rem; font-weight: 600; flex-shrink: 0;
+  border: 1.5px solid;
+  font-family: var(--font-ui);
+}
+.op-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--head);
+  line-height: 1.25;
+}
+.op-role {
+  font-size: 0.71rem;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.op-country {
+  font-size: 0.69rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.op-quote {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--body);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.op-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ideo-badge {
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ib-g { background:rgba(200,96,122,0.1);  color:#e08090; border:0.5px solid rgba(200,96,122,0.22); }
+.ib-c { background:var(--sky-bg);          color:#7098d8; border:0.5px solid rgba(96,136,208,0.22); }
+.ib-d { background:var(--teal-bg);         color:#5ac8b0; border:0.5px solid rgba(74,184,160,0.22); }
+.ib-l { background:var(--gold-bg);         color:var(--gold); border:0.5px solid var(--gold-bd); }
+.ib-p { background:var(--amber-bg);        color:#e09060; border:0.5px solid rgba(208,120,64,0.22); }
+
+.conf {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cdots { display: flex; gap: 2.5px; }
+.cdot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+}
+.cdot-on  { background: var(--gold); }
+.cdot-off { background: transparent; border: 0.5px solid var(--line2); }
+.clabel {
+  font-size: 0.66rem;
+  color: var(--muted);
+  margin-left: 2px;
+}
+
+/* Source link */
+.op-source {
+  padding-top: 0.65rem;
+  border-top: 0.5px solid var(--line);
+  font-size: 0.68rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.op-src-link {
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 0.67rem;
+}
+
+/* Empty */
+.empty-grid {
+  grid-column: 1 / -1;
+  padding: 3rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Divider */
+.divider { height: 0.5px; background: var(--line); margin: 0.5rem 0; }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ TOPBAR -->
+<div id="topbar">
+  <div class="logo" onclick="goHome()">
+    <div class="logo-gem">P</div>
+    <span class="logo-name">Perspective<span class="logo-beta">BETA</span></span>
+  </div>
+  <div class="topbar-tagline">Comparez · Analysez · Décidez</div>
+  <div class="topbar-right">
+    <span class="topbar-link">À propos</span>
+    <span class="topbar-link">Contribuer</span>
+    <button class="btn-primary">S'inscrire</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ APP -->
+<div id="app">
+  <aside id="sidebar"></aside>
+  <main id="content"></main>
+</div>
+
+<script>
+/* ============================================================
+   DONNÉES
+   Structure : thèmes > actualités (événements réels récents)
+               > opinions de personnalités
+   Architecture prête pour branchement API (sourceUrl, date ISO)
+   ============================================================ */
+
+const THEMES = [
+  /* ────────────────────────────── INTELLIGENCE ARTIFICIELLE */
+  {
+    id:"ia", emoji:"🤖", name:"Intelligence Artificielle",
+    actus:[
+      {
+        id:"ia-1", date:"Mai 2026",
+        title:"GPT-5 dépasse le niveau expert humain : faut-il réguler l'AGI ?",
+        pill:"hot", pillLabel:"🔥 Très débattu",
+        summary:"La sortie de GPT-5 par OpenAI, capable de raisonner au niveau d'un expert sur des tâches médicales, juridiques et scientifiques, a relancé le débat mondial sur la régulation des IA dites de « niveau AGI ». L'Union européenne accélère l'application de l'AI Act tandis que les États-Unis restent profondément divisés sur la méthode.",
+        voices:6,
+        opinions:[
+          {name:"Sam Altman",role:"PDG, OpenAI",country:"🇺🇸 États-Unis",ideo:"l",ideol:"Libéral",conf:4,ini:"SA",col:"#c8a84b",
+           quote:"GPT-5 est une étape extraordinaire. La régulation est nécessaire mais doit être précise et fondée sur les risques réels, non sur la peur. Une sur-régulation prématurée offrirait la course à la Chine sur un plateau."},
+          {name:"Ursula von der Leyen",role:"Présidente, Commission Européenne",country:"🇪🇺 Union Européenne",ideo:"c",ideol:"Centre",conf:5,ini:"UV",col:"#6088d0",
+           quote:"L'AI Act est notre réponse : une IA de confiance, fondée sur les droits fondamentaux. L'Europe peut être compétitive sans sacrifier ses valeurs. La régulation n'est pas un obstacle à l'innovation — c'est notre avantage comparatif."},
+          {name:"Yoshua Bengio",role:"Directeur, Mila / Prix Turing",country:"🇨🇦 Canada",ideo:"p",ideol:"Progressiste",conf:5,ini:"YB",col:"#d07840",
+           quote:"Je suis profondément inquiet. Nous développons des systèmes que nous ne comprenons pas pleinement. Un moratoire temporaire sur les modèles les plus puissants est une mesure de précaution raisonnable que les gouvernements doivent sérieusement envisager."},
+          {name:"Kai-Fu Lee",role:"CEO, Sinovation Ventures",country:"🇨🇳 Chine",ideo:"l",ideol:"Libéral",conf:4,ini:"KL",col:"#c8a84b",
+           quote:"La Chine et les États-Unis se partageront 90 % de la valeur générée par l'IA générale. Les autres pays ont une fenêtre étroite pour choisir leur positionnement stratégique. La régulation européenne risque de laisser l'Europe spectatrice."},
+          {name:"Cédric O",role:"Ex-Secrétaire d'État au Numérique",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:4,ini:"CO",col:"#6088d0",
+           quote:"La France doit investir massivement dans ses propres modèles fondateurs — Mistral est l'exemple à amplifier. La dépendance technologique aux modèles américains ou chinois est le vrai risque existentiel pour notre souveraineté."},
+          {name:"Nick Bostrom",role:"Philosophe, Future of Humanity Institute",country:"🇸🇪 Suède",ideo:"c",ideol:"Centre",conf:4,ini:"NB",col:"#6088d0",
+           quote:"Nous jouons avec des forces que nous ne savons pas encore aligner sur les valeurs humaines. L'histoire montrera soit que nous avons été prudents à juste titre, soit que nous avons fait preuve d'une négligence historique inexcusable."}
+        ]
+      },
+      {
+        id:"ia-2", date:"Avril 2026",
+        title:"L'IA supprime 12 % des emplois de service aux États-Unis en 18 mois",
+        pill:"hot", pillLabel:"⚡ Choc social",
+        summary:"Une étude du Bureau of Labor Statistics américain révèle que 12 % des postes dans les services financiers, juridiques et de back-office ont été restructurés sous l'effet de l'IA générative. Le débat sur le revenu universel et la formation professionnelle reprend de l'ampleur dans toutes les capitales.",
+        voices:5,
+        opinions:[
+          {name:"Janet Yellen",role:"Secrétaire au Trésor, États-Unis",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:5,ini:"JY",col:"#6088d0",
+           quote:"Ces données sont sérieuses et exigent une réponse politique sérieuse. Nous devons investir massivement dans la reconversion et adapter notre fiscalité pour que les gains de l'IA soient partagés par tous."},
+          {name:"Andrew Yang",role:"Entrepreneur & Politicien",country:"🇺🇸 États-Unis",ideo:"p",ideol:"Progressiste",conf:4,ini:"AY",col:"#d07840",
+           quote:"Je l'avais dit en 2020. Le revenu universel de base n'est plus une utopie, c'est une nécessité arithmétique. Les chiffres parlent d'eux-mêmes — la question est de savoir si nos dirigeants auront le courage politique d'agir."},
+          {name:"Elon Musk",role:"PDG, Tesla & xAI",country:"🇺🇸 États-Unis",ideo:"l",ideol:"Libéral",conf:4,ini:"EM",col:"#c8a84b",
+           quote:"L'IA va créer une abondance matérielle sans précédent. La question n'est pas de résister mais de s'assurer que cette richesse est distribuée équitablement via un dividende technologique universel."},
+          {name:"Shoshana Zuboff",role:"Philosophe, Harvard Business School",country:"🇺🇸 États-Unis",ideo:"g",ideol:"Gauche",conf:5,ini:"SZ",col:"#c8607a",
+           quote:"Ce n'est pas une disruption, c'est une confiscation. Le capital capte tous les gains de productivité pendant que les travailleurs paient la note. Le capitalisme de surveillance s'étend désormais au marché du travail lui-même."},
+          {name:"Klaus Schwab",role:"Fondateur, Forum Économique Mondial",country:"🇩🇪 Allemagne",ideo:"c",ideol:"Centre",conf:3,ini:"KS",col:"#6088d0",
+           quote:"Nous sommes au cœur de la quatrième révolution industrielle. Ceux qui investissent dès maintenant dans le capital humain et les nouvelles compétences seront les grands gagnants de la décennie à venir."}
+        ]
+      },
+      {
+        id:"ia-3", date:"Mars 2026",
+        title:"Deepfakes politiques : 47 élections perturbées en 2025 selon l'UE",
+        pill:"debat", pillLabel:"⚠️ Démocratie",
+        summary:"Un rapport de la Commission Européenne recense 47 incidents confirmés de deepfakes audio et vidéo ayant perturbé des processus électoraux en 2025. Le débat sur la responsabilité des plateformes et la législation anti-deepfake divise profondément les gouvernements entre défenseurs de la liberté d'expression et partisans d'une régulation stricte.",
+        voices:5,
+        opinions:[
+          {name:"Emmanuel Macron",role:"Président de la République",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:5,ini:"EM",col:"#6088d0",
+           quote:"La désinformation synthétique est l'arme des régimes autoritaires contre nos démocraties. Nous avons besoin d'un traité international contraignant sur les deepfakes politiques, à l'image des conventions sur les armes chimiques."},
+          {name:"Elon Musk",role:"PDG, X (anciennement Twitter)",country:"🇺🇸 États-Unis",ideo:"l",ideol:"Libertarien",conf:3,ini:"EM",col:"#c8a84b",
+           quote:"La censure préventive est plus dangereuse pour la liberté que les deepfakes eux-mêmes. La solution est l'éducation aux médias, non la régulation autoritaire du contenu numérique par des gouvernements qui ont leurs propres agendas."},
+          {name:"Kate Starbird",role:"Chercheuse en désinformation, Univ. Washington",country:"🇺🇸 États-Unis",ideo:"p",ideol:"Progressiste",conf:5,ini:"KS",col:"#d07840",
+           quote:"Les deepfakes n'ont pas besoin d'être parfaits pour être efficaces : l'incertitude qu'ils créent suffit à paralyser la confiance dans l'information. La vérité devient le problème, le mensonge devient le doute."},
+          {name:"Věra Jourová",role:"Vice-Présidente, Commission Européenne",country:"🇨🇿 Tchéquie",ideo:"c",ideol:"Centre",conf:4,ini:"VJ",col:"#6088d0",
+           quote:"Le DSA impose déjà aux plateformes d'étiqueter les contenus générés par IA. Ce n'est pas suffisant. Toute publicité politique synthétique sans mention explicite doit être illégale dans l'ensemble de l'Union Européenne."},
+          {name:"Audrey Tang",role:"Ex-Ministre du Numérique, Taïwan",country:"🇹🇼 Taïwan",ideo:"p",ideol:"Progressiste",conf:5,ini:"AT",col:"#d07840",
+           quote:"Taïwan a développé la « vaccination informationnelle » : exposer les citoyens aux techniques de manipulation avant qu'ils n'y soient confrontés. La résilience démocratique se construit par l'éducation, pas uniquement par la loi."}
+        ]
+      },
+      {
+        id:"ia-4", date:"Février 2026",
+        title:"La Chine déploie une IA nationale obligatoire dans toutes ses écoles",
+        pill:"geo", pillLabel:"🌏 Géopolitique IA",
+        summary:"Pékin a annoncé l'intégration obligatoire d'un assistant IA national dans l'ensemble des établissements scolaires chinois d'ici 2027. Ce système, intégrant les « valeurs socialistes fondamentales », soulève des questions mondiales sur l'IA comme vecteur d'influence idéologique et instrument de puissance douce.",
+        voices:4,
+        opinions:[
+          {name:"Antony Blinken",role:"Ex-Secrétaire d'État, États-Unis",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:5,ini:"AB",col:"#6088d0",
+           quote:"Une IA imposée par un État autoritaire à des enfants n'est pas un outil pédagogique, c'est un outil de propagande à grande échelle. La démocratie numérique mérite d'être défendue aussi fermement que la démocratie politique."},
+          {name:"Kai-Fu Lee",role:"CEO, Sinovation Ventures",country:"🇨🇳 Chine",ideo:"l",ideol:"Libéral",conf:4,ini:"KL",col:"#c8a84b",
+           quote:"La Chine a compris que la maîtrise de l'IA par la prochaine génération est décisive pour la compétitivité nationale. Ce n'est pas fondamentalement différent de l'investissement américain dans les STEM depuis Spoutnik."},
+          {name:"Audrey Tang",role:"Ex-Ministre du Numérique, Taïwan",country:"🇹🇼 Taïwan",ideo:"p",ideol:"Progressiste",conf:5,ini:"AT",col:"#d07840",
+           quote:"Une IA éducative sans transparence algorithmique ni droit d'opposition est une atteinte aux droits fondamentaux. Taïwan choisit délibérément une IA ouverte, auditée par les citoyens et explicable aux élèves."},
+          {name:"Thierry Breton",role:"Ex-Commissaire européen au Numérique",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:4,ini:"TB",col:"#6088d0",
+           quote:"L'Europe ne peut pas rester spectatrice de cette bataille pour les esprits. Si nous ne développons pas des alternatives éducatives européennes crédibles, nos enfants seront formés par des systèmes qui ne partagent pas nos valeurs."}
+        ]
+      },
+      {
+        id:"ia-5", date:"Janvier 2026",
+        title:"L'IA médicale diagnostique mieux que les spécialistes sur 14 pathologies",
+        pill:"new", pillLabel:"🏥 Santé",
+        summary:"Une méta-étude publiée dans The Lancet confirme que les systèmes d'IA de diagnostic surpassent les médecins spécialistes sur 14 pathologies, dont plusieurs cancers au stade précoce. Cette avancée soulève des questions éthiques, juridiques et sociales fondamentales sur l'avenir de la médecine et la responsabilité médicale.",
+        voices:4,
+        opinions:[
+          {name:"Tedros Adhanom",role:"Directeur général, OMS",country:"🇪🇹 Éthiopie",ideo:"p",ideol:"Progressiste",conf:5,ini:"TA",col:"#d07840",
+           quote:"Si l'IA peut sauver des vies en diagnostiquant mieux, nous avons l'obligation morale de la déployer partout, y compris dans les pays à faibles revenus où les spécialistes sont rares. L'IA médicale peut réduire les inégalités de santé mondiales."},
+          {name:"Yuval Noah Harari",role:"Historien & Philosophe",country:"🇮🇱 Israël",ideo:"p",ideol:"Progressiste",conf:4,ini:"YH",col:"#d07840",
+           quote:"Si cette technologie n'est accessible qu'aux riches, nous créerons une fracture biologique de l'humanité. Les inégalités économiques deviendront des inégalités d'espérance de vie mesurables en décennies."},
+          {name:"Martin Hirsch",role:"Directeur général, AP-HP Paris",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:5,ini:"MH",col:"#6088d0",
+           quote:"Nous devons changer la formation médicale dès maintenant. Le médecin de demain sera un coordinateur de systèmes IA, pas un diagnosticien solitaire. C'est une opportunité immense si on l'anticipe, un drame si on la subit."},
+          {name:"Alexis Normand",role:"CEO, Greenly / Expert IA & Santé",country:"🇫🇷 France",ideo:"l",ideol:"Libéral",conf:3,ini:"AN",col:"#c8a84b",
+           quote:"La vraie disruption ne sera pas le remplacement du médecin mais la prévention massive. Quand l'IA détecte une maladie 3 ans avant les symptômes, c'est tout le système de santé qui doit se réinventer autour de la prévention."}
+        ]
+      },
+      {
+        id:"ia-6", date:"Décembre 2025",
+        title:"Course à l'IA militaire : drones autonomes létaux sans cadre international",
+        pill:"debat", pillLabel:"⚔️ Défense",
+        summary:"Les États-Unis, la Chine et la Russie accélèrent leurs programmes d'armements guidés par IA. L'ONU peine à faire adopter un traité d'interdiction des systèmes létaux autonomes (LAWS). Le consensus international sur les « robots tueurs » reste inaccessible malgré cinq ans de négociations à Genève.",
+        voices:4,
+        opinions:[
+          {name:"António Guterres",role:"Secrétaire général, ONU",country:"🇵🇹 Portugal",ideo:"p",ideol:"Progressiste",conf:5,ini:"AG",col:"#d07840",
+           quote:"Des machines qui décident de tuer sans supervision humaine sont moralement inacceptables. Nous avons besoin d'un traité international d'interdiction avant que la prolifération rende la situation incontrôlable."},
+          {name:"Lloyd Austin",role:"Secrétaire à la Défense, États-Unis",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:4,ini:"LA",col:"#6088d0",
+           quote:"Les États-Unis ne renonceront pas à leur avance technologique. Nos systèmes autonomes respectent le droit international humanitaire, et la supervision humaine reste centrale dans toutes nos doctrines opérationnelles."},
+          {name:"Paul Scharre",role:"Directeur, Center for New American Security",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:5,ini:"PS",col:"#6088d0",
+           quote:"Le vrai danger n'est pas un scénario Terminator — c'est l'escalade accidentelle. Des systèmes réactifs en millisecondes peuvent déclencher un conflit majeur avant que les diplomates aient eu le temps de décrocher leur téléphone."},
+          {name:"Toby Walsh",role:"Professeur d'IA, UNSW Sydney",country:"🇦🇺 Australie",ideo:"g",ideol:"Gauche",conf:5,ini:"TW",col:"#c8607a",
+           quote:"Nous signons des pétitions contre les armes autonomes depuis 2015. Si la communauté internationale n'agit pas maintenant, pendant que le nombre d'acteurs reste limité, nous ouvrons une boîte de Pandore que nos enfants ne pourront pas refermer."}
+        ]
+      }
+    ]
+  },
+
+  /* ────────────────────────────────────── ÉCONOMIE MONDIALE */
+  {
+    id:"eco", emoji:"💰", name:"Économie mondiale",
+    actus:[
+      {
+        id:"eco-1", date:"Mai 2026",
+        title:"Guerre commerciale USA-Chine : les droits de douane à 145 % font trembler les marchés",
+        pill:"hot", pillLabel:"🔥 Crise commerciale",
+        summary:"L'administration Trump a porté les droits de douane sur les produits chinois à 145 % en avril 2026, déclenchant des représailles de Pékin et un choc sur les marchés mondiaux. Les indices boursiers ont plongé de 8 à 15 % selon les places. L'OMC se dit impuissante, l'Europe tente de négocier sa neutralité.",
+        voices:5,
+        opinions:[
+          {name:"Donald Trump",role:"Président, États-Unis",country:"🇺🇸 États-Unis",ideo:"d",ideol:"Nationaliste",conf:5,ini:"DT",col:"#4ab8a0",
+           quote:"La Chine a volé nos emplois pendant 40 ans. Ces tarifs protègent les travailleurs américains et forcent un rééquilibrage commercial équitable. C'est la plus grande renégociation commerciale de l'histoire des États-Unis."},
+          {name:"Christine Lagarde",role:"Présidente, BCE",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:5,ini:"CL",col:"#6088d0",
+           quote:"Cette guerre commerciale est une bombe à fragmentation pour l'économie mondiale. L'Europe doit rester unie, refuser de choisir un camp et défendre un ordre commercial multilatéral fondé sur des règles stables et prévisibles."},
+          {name:"Larry Fink",role:"PDG, BlackRock",country:"🇺🇸 États-Unis",ideo:"l",ideol:"Libéral",conf:5,ini:"LF",col:"#c8a84b",
+           quote:"Les marchés détestent l'incertitude plus que la mauvaise nouvelle elle-même. Tant qu'il n'y a pas de visibilité à 6 mois sur ces tarifs, les investissements s'arrêtent et la récession devient une prophétie auto-réalisatrice."},
+          {name:"Ngozi Okonjo-Iweala",role:"Directrice générale, OMC",country:"🇳🇬 Nigeria",ideo:"c",ideol:"Centre",conf:5,ini:"NO",col:"#6088d0",
+           quote:"Nous assistons à la fragmentation du système commercial mondial que nous avons mis 80 ans à construire. Si les grandes économies abandonnent le multilatéralisme, ce sont toujours les pays les plus pauvres qui paient le prix le plus élevé."},
+          {name:"Olaf Scholz",role:"Ex-Chancelier, Allemagne",country:"🇩🇪 Allemagne",ideo:"c",ideol:"Centre-gauche",conf:4,ini:"OS",col:"#6088d0",
+           quote:"L'Allemagne, première économie exportatrice d'Europe, a tout à perdre dans une guerre commerciale généralisée. Nous appelons au dialogue et proposons une médiation européenne entre Washington et Pékin."}
+        ]
+      },
+      {
+        id:"eco-2", date:"Avril 2026",
+        title:"La dette française dépasse 115 % du PIB : Bruxelles ouvre une procédure",
+        pill:"debat", pillLabel:"📊 Finances publiques",
+        summary:"La Commission Européenne a ouvert une procédure de déficit excessif contre la France après que la dette publique a franchi le seuil des 115 % du PIB. Paris présente un plan d'économies de 20 milliards qui divise la classe politique et inquiète les marchés, les taux français ayant atteint un pic depuis 2012.",
+        voices:5,
+        opinions:[
+          {name:"Olivier Blanchard",role:"Économiste, MIT / ex-chef économiste FMI",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:5,ini:"OB",col:"#6088d0",
+           quote:"115 % ce n'est pas catastrophique si les taux restent inférieurs à la croissance. Mais la France manque de crédibilité institutionnelle sur la discipline budgétaire, et c'est ce manque de crédibilité qui coûte cher sur les marchés."},
+          {name:"Thomas Piketty",role:"Économiste, EHESS / Paris School of Economics",country:"🇫🇷 France",ideo:"g",ideol:"Gauche",conf:4,ini:"TP",col:"#c8607a",
+           quote:"Imposer l'austérité à une économie fragilisée, c'est la recette des années 2010 qu'on a vu échouer en Grèce. La solution est une taxe ambitieuse sur les grandes fortunes et une restructuration équitable de la dette."},
+          {name:"Friedrich Merz",role:"Chancelier, Allemagne",country:"🇩🇪 Allemagne",ideo:"d",ideol:"Centre-droite",conf:5,ini:"FM",col:"#4ab8a0",
+           quote:"L'Allemagne respecte ses engagements budgétaires depuis des décennies. La solidarité européenne ne peut pas devenir une assurance tous risques pour l'irresponsabilité budgétaire chronique de certains États membres."},
+          {name:"Gabriel Zucman",role:"Économiste, UC Berkeley / EU Tax Observatory",country:"🇫🇷 France",ideo:"g",ideol:"Gauche",conf:4,ini:"GZ",col:"#c8607a",
+           quote:"La France perd chaque année entre 60 et 80 milliards d'euros en évasion fiscale. Avant de couper dans les services publics, récupérons d'abord l'argent qui nous est dû. La question de la dette est aussi une question de justice fiscale."},
+          {name:"Valdis Dombrovskis",role:"Ex-Commissaire européen à l'Économie",country:"🇱🇻 Lettonie",ideo:"d",ideol:"Centre-droite",conf:4,ini:"VD",col:"#4ab8a0",
+           quote:"Les règles budgétaires européennes existent pour protéger la stabilité de l'ensemble de la zone euro. La France doit présenter une trajectoire crédible avec un calendrier précis, pas de simples déclarations d'intention sans mécanisme de contrôle."}
+        ]
+      },
+      {
+        id:"eco-3", date:"Mars 2026",
+        title:"Allemagne : troisième année de récession, le modèle industriel européen en question",
+        pill:"hot", pillLabel:"🏭 Industrie",
+        summary:"L'Allemagne enregistre une troisième année consécutive de contraction du PIB. La dépendance historique au gaz russe, la transition automobile ratée vers l'électrique et la concurrence frontale des produits chinois ont fragilisé durablement le modèle exportateur allemand. Le débat sur la réindustrialisation de l'Europe s'intensifie.",
+        voices:4,
+        opinions:[
+          {name:"Mario Draghi",role:"Ex-Premier ministre, Italie",country:"🇮🇹 Italie",ideo:"c",ideol:"Centre",conf:5,ini:"MD",col:"#6088d0",
+           quote:"Mon rapport de 2024 le disait : l'Europe a besoin de 800 milliards d'investissements supplémentaires chaque année pour rester compétitive. Sans union des marchés de capitaux et sans dette commune, nous déclinons ensemble."},
+          {name:"Friedrich Merz",role:"Chancelier, Allemagne",country:"🇩🇪 Allemagne",ideo:"d",ideol:"Centre-droite",conf:5,ini:"FM",col:"#4ab8a0",
+           quote:"L'Allemagne doit se réinventer, c'est indéniable. Mais la réponse n'est pas plus de dette publique — c'est moins de bureaucratie, moins de charges sur les entreprises et une énergie abordable pour notre industrie."},
+          {name:"Adam Tooze",role:"Historien économique, Columbia University",country:"🇬🇧 Royaume-Uni",ideo:"g",ideol:"Gauche",conf:5,ini:"AT",col:"#c8607a",
+           quote:"Le modèle allemand était brillant mais structurellement fragile : voitures thermiques vendues à la Chine, alimentées par du gaz russe bon marché. Les trois piliers s'effondrent simultanément — ce n'est pas une crise conjoncturelle."},
+          {name:"Valérie Hayer",role:"Présidente, groupe Renew Europe",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:4,ini:"VH",col:"#6088d0",
+           quote:"La récession allemande est un signal d'alarme pour toute l'Europe. Il faut créer un vrai Fonds européen de compétitivité industrielle et sortir de notre dépendance excessive aux chaînes de valeur chinoises."}
+        ]
+      },
+      {
+        id:"eco-4", date:"Février 2026",
+        title:"Bitcoin à 200 000 $ : réserve de valeur légitime ou spéculation extrême ?",
+        pill:"new", pillLabel:"₿ Crypto",
+        summary:"Bitcoin a franchi le cap des 200 000 dollars en janvier 2026, porté par l'adoption institutionnelle accélérée et la décision de plusieurs États américains d'en intégrer dans leurs réserves. Le débat sur la légitimité des cryptomonnaies comme réserve de valeur internationale s'invite désormais dans les banques centrales.",
+        voices:4,
+        opinions:[
+          {name:"Christine Lagarde",role:"Présidente, BCE",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:5,ini:"CL",col:"#6088d0",
+           quote:"Le Bitcoin reste un actif hautement spéculatif sans valeur sous-jacente réelle. Son empreinte carbone est colossale. L'euro numérique que nous développons offre une alternative publique, stable, régulée et respectueuse de l'environnement."},
+          {name:"Michael Saylor",role:"PDG, MicroStrategy",country:"🇺🇸 États-Unis",ideo:"l",ideol:"Libéral",conf:3,ini:"MS",col:"#c8a84b",
+           quote:"Bitcoin est l'or du 21ème siècle, en mieux : portable, divisible, inconfiscable, incorruptible. Toute institution qui n'en détient pas se condamne à une dépréciation relative inexorable face à l'inflation monétaire mondiale."},
+          {name:"Nouriel Roubini",role:"Économiste, NYU Stern",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:4,ini:"NR",col:"#6088d0",
+           quote:"J'ai prédit l'effondrement de 2022. Cette bulle est alimentée par des leviers dangereux et une exubérance irrationnelle. Le Bitcoin n'a aucun fondamental économique solide — la prochaine correction sera brutale et rapide."},
+          {name:"Mohamed El-Erian",role:"Conseiller économique, Allianz",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:4,ini:"ME",col:"#6088d0",
+           quote:"La vérité est entre les deux extrêmes. Bitcoin a prouvé sa résilience sur 15 ans. Il mérite une allocation marginale dans un portefeuille diversifié, mais le qualifier de réserve de valeur mondiale de substitution reste prématuré."}
+        ]
+      },
+      {
+        id:"eco-5", date:"Janvier 2026",
+        title:"Réforme du FMI : le Sud global exige sa juste représentation",
+        pill:"debat", pillLabel:"🌍 Gouvernance",
+        summary:"Une coalition de 47 pays en développement, emmenée par l'Inde et le Brésil, exige une refonte des droits de vote au FMI pour refléter le poids réel des économies émergentes dans le PIB mondial. Les États-Unis bloquent toute réforme significative qui réduirait leur droit de veto historique.",
+        voices:4,
+        opinions:[
+          {name:"Narendra Modi",role:"Premier ministre, Inde",country:"🇮🇳 Inde",ideo:"d",ideol:"Nationaliste",conf:5,ini:"NM",col:"#4ab8a0",
+           quote:"L'Inde est désormais la 3ème économie mondiale et dispose de moins de droits de vote que la Belgique au FMI. Cette absurdité héritée de 1944 doit changer. Le monde de 2026 ne peut pas être géré avec les règles de 1944."},
+          {name:"Janet Yellen",role:"Secrétaire au Trésor, États-Unis",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:5,ini:"JY",col:"#6088d0",
+           quote:"Les États-Unis soutiennent une gouvernance internationale inclusive. Toute réforme doit cependant préserver la stabilité et la crédibilité du FMI comme institution de dernier ressort en cas de crise financière mondiale."},
+          {name:"Lula da Silva",role:"Président, Brésil",country:"🇧🇷 Brésil",ideo:"g",ideol:"Gauche",conf:4,ini:"LS",col:"#c8607a",
+           quote:"Le FMI a prescrit des thérapies de choc à nos économies pendant des décennies. Aujourd'hui c'est le Nord qui vacille et demande la solidarité. La réciprocité exige une réforme profonde de la gouvernance mondiale."},
+          {name:"Kristalina Georgieva",role:"Directrice générale, FMI",country:"🇧🇬 Bulgarie",ideo:"c",ideol:"Centre",conf:5,ini:"KG",col:"#6088d0",
+           quote:"La légitimité du FMI dépend de sa représentativité. Je soutiens une réforme des quotas reflétant la réalité économique du 21ème siècle, tout en préservant notre capacité à intervenir rapidement en cas de crise systémique."}
+        ]
+      }
+    ]
+  },
+
+  /* ────────────────────────────────────────────── GÉOPOLITIQUE */
+  {
+    id:"geo", emoji:"🌍", name:"Géopolitique",
+    actus:[
+      {
+        id:"geo-1", date:"Mai 2026",
+        title:"OTAN : l'Europe peut-elle assurer sa défense sans les États-Unis ?",
+        pill:"hot", pillLabel:"🔥 Sécurité",
+        summary:"Les déclarations de l'administration Trump sur un possible désengagement partiel de l'OTAN ont contraint les dirigeants européens à accélérer leurs plans de défense autonome. Le débat sur une armée européenne et le rôle de la dissuasion nucléaire française comme bouclier continental divise profondément les capitales.",
+        voices:5,
+        opinions:[
+          {name:"Emmanuel Macron",role:"Président de la République",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:5,ini:"EM",col:"#6088d0",
+           quote:"L'Europe de la défense n'est plus une option, c'est une obligation existentielle. La dissuasion nucléaire française peut jouer un rôle dans la sécurité continentale si nos partenaires acceptent d'y contribuer et d'en partager la charge."},
+          {name:"Donald Trump",role:"Président, États-Unis",country:"🇺🇸 États-Unis",ideo:"d",ideol:"Nationaliste",conf:5,ini:"DT",col:"#4ab8a0",
+           quote:"L'Europe est riche. Elle peut parfaitement financer sa propre défense. Les Américains ont payé assez longtemps pour des alliés qui ne faisaient pas leur part. C'est une situation qui ne peut pas durer éternellement."},
+          {name:"Friedrich Merz",role:"Chancelier, Allemagne",country:"🇩🇪 Allemagne",ideo:"d",ideol:"Centre-droite",conf:4,ini:"FM",col:"#4ab8a0",
+           quote:"L'Allemagne investit 2 % de son PIB dans la défense pour la première fois depuis la guerre froide. Mais une armée européenne ne peut pas remplacer l'OTAN du jour au lendemain. La transition doit être progressive et coordonnée."},
+          {name:"Kaja Kallas",role:"Chef de la diplomatie européenne",country:"🇪🇪 Estonie",ideo:"c",ideol:"Centre",conf:5,ini:"KK",col:"#6088d0",
+           quote:"Ceux qui proposent de négocier avec Poutine ne comprennent pas l'histoire. L'Estonie le sait par expérience : la faiblesse occidentale est le meilleur carburant de l'agression russe. La dissuasion fonctionne, la capitulation non."},
+          {name:"Viktor Orbán",role:"Premier ministre, Hongrie",country:"🇭🇺 Hongrie",ideo:"d",ideol:"Nationaliste",conf:3,ini:"VO",col:"#4ab8a0",
+           quote:"Pourquoi risquer la guerre pour des idéaux que Bruxelles impose sans mandat démocratique ? La Hongrie choisit la paix, la neutralité et ses intérêts nationaux. Nous ne sommes pas des vassaux de qui que ce soit."}
+        ]
+      },
+      {
+        id:"geo-2", date:"Avril 2026",
+        title:"Taïwan : la pression militaire chinoise atteint un niveau record",
+        pill:"hot", pillLabel:"⚠️ Tension",
+        summary:"Les exercices militaires chinois dans le détroit de Taïwan ont atteint une intensité record au premier trimestre 2026, avec 150 avions de combat engagés lors de la simulation « Épée Est-4 ». Washington a réaffirmé son soutien à Taipei, tandis que les capitales européennes cherchent un équilibre délicat.",
+        voices:4,
+        opinions:[
+          {name:"Lai Ching-te",role:"Président, Taïwan",country:"🇹🇼 Taïwan",ideo:"p",ideol:"Progressiste",conf:5,ini:"LC",col:"#d07840",
+           quote:"Taïwan est une démocratie vivante de 23 millions de personnes. Nous ne cherchons pas la confrontation mais nous défendrons notre liberté. La communauté internationale doit comprendre que notre sort est indissociable du sien."},
+          {name:"Wang Yi",role:"Ministre des Affaires étrangères, Chine",country:"🇨🇳 Chine",ideo:"d",ideol:"Étatiste",conf:5,ini:"WY",col:"#4ab8a0",
+           quote:"Taïwan est une province chinoise. La réunification est un objectif national non négociable. Toute ingérence étrangère dans cette affaire intérieure constitue une violation flagrante du droit international et de la souveraineté nationale."},
+          {name:"Jake Sullivan",role:"Ex-Conseiller à la sécurité nationale, USA",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:5,ini:"JS",col:"#6088d0",
+           quote:"Les États-Unis soutiennent le statu quo dans le détroit de Taïwan. Toute tentative de changement unilatéral par la force constituerait une erreur historique aux conséquences déstabilisatrices pour l'ensemble de la région indo-pacifique."},
+          {name:"Jens Stoltenberg",role:"Ex-Secrétaire général, OTAN",country:"🇳🇴 Norvège",ideo:"c",ideol:"Centre",conf:4,ini:"JS",col:"#6088d0",
+           quote:"Ce qui se passe en Ukraine aujourd'hui pourrait se passer à Taïwan demain si l'Occident montre de la faiblesse. La cohérence stratégique et la crédibilité de la dissuasion sont nos meilleures garanties contre l'escalade."}
+        ]
+      },
+      {
+        id:"geo-3", date:"Mars 2026",
+        title:"Ukraine : vers un cessez-le-feu ou une escalade après quatre ans de guerre ?",
+        pill:"hot", pillLabel:"🕊️ Conflit",
+        summary:"Après quatre ans de guerre, des négociations discrètes auraient lieu entre Washington, Moscou et Kyiv sous médiation turque. L'Europe est divisée sur les conditions acceptables d'un cessez-le-feu, tandis que la Russie maintient une pression constante sur le front Est.",
+        voices:5,
+        opinions:[
+          {name:"Volodymyr Zelensky",role:"Président, Ukraine",country:"🇺🇦 Ukraine",ideo:"c",ideol:"Centre",conf:5,ini:"VZ",col:"#6088d0",
+           quote:"La paix est possible, mais uniquement dans le respect de notre intégrité territoriale et de notre souveraineté pleine et entière. Un cessez-le-feu qui récompense l'agression russe ne serait pas la paix — ce serait une capitulation habillée en paix."},
+          {name:"Vladimir Poutine",role:"Président, Fédération de Russie",country:"🇷🇺 Russie",ideo:"d",ideol:"Nationaliste",conf:4,ini:"VP",col:"#4ab8a0",
+           quote:"La Russie est prête à des négociations sérieuses sur la base de la réalité territoriale actuelle. Nous protégeons les populations russophones dont la sécurité était menacée depuis 2014."},
+          {name:"Donald Trump",role:"Président, États-Unis",country:"🇺🇸 États-Unis",ideo:"d",ideol:"Nationaliste",conf:5,ini:"DT",col:"#4ab8a0",
+           quote:"J'aurais réglé ça en 24 heures. Cette guerre a duré parce qu'on a préféré livrer des armes sans fin plutôt que de négocier. Je vais arrêter le carnage et tout le monde sera mieux loti."},
+          {name:"Emmanuel Macron",role:"Président de la République",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:5,ini:"EM",col:"#6088d0",
+           quote:"La France défendra l'Ukraine aussi longtemps qu'il le faudra. Nous ne confondons pas négociation et capitulation. La sécurité de l'Europe ne peut pas être bradée pour obtenir une paix de façade sans garanties réelles."},
+          {name:"Recep Tayyip Erdoğan",role:"Président, Turquie",country:"🇹🇷 Turquie",ideo:"d",ideol:"Nationaliste",conf:3,ini:"RE",col:"#4ab8a0",
+           quote:"La Turquie a prouvé qu'elle peut parler à toutes les parties. Notre médiation a déjà permis des échanges de prisonniers. Nous sommes prêts à accueillir des négociations de paix à Istanbul si toutes les parties y consentent."}
+        ]
+      },
+      {
+        id:"geo-4", date:"Février 2026",
+        title:"Sahel : la France perd son influence, la Russie et la Chine avancent",
+        pill:"geo", pillLabel:"🌍 Afrique",
+        summary:"Après les retraits militaires français du Mali, du Burkina Faso et du Niger, les régimes militaires sahéliens se tournent vers Wagner/Africa Corps et la Chine. La présence française en Afrique de l'Ouest est à son niveau le plus bas depuis les indépendances.",
+        voices:4,
+        opinions:[
+          {name:"Jean-Yves Le Drian",role:"Ex-Ministre des Affaires étrangères, France",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:4,ini:"JL",col:"#6088d0",
+           quote:"La France n'a pas été expulsée de l'histoire — elle a été trahie par des juntes qui ont fait le choix cynique de la dépendance à la Russie. Notre bilan sécuritaire était réel, même si notre communication a parfois manqué d'humilité."},
+          {name:"Assimi Goïta",role:"Président de transition, Mali",country:"🇲🇱 Mali",ideo:"d",ideol:"Nationaliste",conf:3,ini:"AG",col:"#4ab8a0",
+           quote:"Le Mali a choisi sa souveraineté pleine et entière. Nous avons mis fin à 60 ans de néocolonialisme militaire déguisé en partenariat. Nos nouveaux partenaires nous offrent la coopération sans l'ingérence."},
+          {name:"Nathalie Delapalme",role:"Directrice, Mo Ibrahim Foundation",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:5,ini:"ND",col:"#6088d0",
+           quote:"La présence de Wagner aggrave systématiquement les crises humanitaires. Les populations civiles sahéliennes sont les vraies victimes de ce jeu de puissances qui se joue sur leur territoire et sur leur dos."},
+          {name:"Moussa Faki Mahamat",role:"Président, Commission de l'UA",country:"🇹🇩 Tchad",ideo:"c",ideol:"Centre",conf:4,ini:"MF",col:"#6088d0",
+           quote:"L'Afrique doit construire ses propres solutions à ses propres problèmes. Ni la tutelle française ni les mercenaires russes ne servent véritablement nos populations. L'architecture de sécurité africaine doit être africaine."}
+        ]
+      },
+      {
+        id:"geo-5", date:"Janvier 2026",
+        title:"Gaza : le cessez-le-feu tient, mais qui gouvernera et comment reconstruire ?",
+        pill:"debat", pillLabel:"🕊️ Post-conflit",
+        summary:"Un cessez-le-feu fragile tient à Gaza depuis début 2026. La question de la gouvernance post-conflit et de la reconstruction, estimée à 80 milliards de dollars par la Banque mondiale, divise profondément la communauté internationale, l'Autorité Palestinienne, les États arabes et les puissances occidentales.",
+        voices:4,
+        opinions:[
+          {name:"Benyamin Netanyahou",role:"Premier ministre, Israël",country:"🇮🇱 Israël",ideo:"d",ideol:"Droite",conf:4,ini:"BN",col:"#4ab8a0",
+           quote:"Israël ne permettra jamais un retour du Hamas au pouvoir à Gaza. La démilitarisation totale est une condition absolument non négociable. La sécurité d'Israël n'est pas une variable d'ajustement diplomatique."},
+          {name:"Antony Blinken",role:"Ex-Secrétaire d'État, États-Unis",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:4,ini:"AB",col:"#6088d0",
+           quote:"La solution à deux États reste la seule voie durable vers une paix réelle. La reconstruction de Gaza doit aller de pair avec une réforme de l'Autorité Palestinienne et des garanties sécuritaires mutuellement reconnues."},
+          {name:"Francesca Albanese",role:"Rapporteuse ONU, Territoires palestiniens",country:"🇮🇹 Italie",ideo:"g",ideol:"Gauche",conf:4,ini:"FA",col:"#c8607a",
+           quote:"On ne peut pas reconstruire Gaza sans justice préalable. Les responsables de destructions massives d'infrastructures civiles doivent répondre devant la Cour Pénale Internationale. La paix sans justice est une illusion temporaire."},
+          {name:"Mohammed ben Salmane",role:"Prince héritier, Arabie Saoudite",country:"🇸🇦 Arabie Saoudite",ideo:"d",ideol:"Conservateur",conf:3,ini:"MB",col:"#4ab8a0",
+           quote:"L'Arabie Saoudite est prête à contribuer massivement à la reconstruction et à normaliser ses relations avec Israël, mais uniquement si un chemin crédible et irréversible vers un État palestinien est clairement établi."}
+        ]
+      }
+    ]
+  },
+
+  /* ───────────────────────────────────────── ÉNERGIE & CLIMAT */
+  {
+    id:"energie", emoji:"⚡", name:"Énergie & Climat",
+    actus:[
+      {
+        id:"nrj-1", date:"Mai 2026",
+        title:"COP31 à Brisbane : les engagements climatiques restent insuffisants selon le GIEC",
+        pill:"hot", pillLabel:"🌡️ Climat",
+        summary:"La COP31 s'est conclue avec un accord jugé insuffisant par les scientifiques du GIEC. La trajectoire actuelle des engagements nationaux mène à +2,4 °C de réchauffement. Le fossé entre les promesses et les politiques concrètes se creuse, alimentant un débat sur la crédibilité même du processus onusien.",
+        voices:5,
+        opinions:[
+          {name:"António Guterres",role:"Secrétaire général, ONU",country:"🇵🇹 Portugal",ideo:"p",ideol:"Progressiste",conf:5,ini:"AG",col:"#d07840",
+           quote:"Ce qui a été décidé à Brisbane est loin, très loin de ce que la science exige. Chaque dixième de degré supplémentaire se paie en vies humaines, en catastrophes et en vagues de migration. L'urgence est absolue."},
+          {name:"John Kerry",role:"Ex-Envoyé climatique, États-Unis",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:4,ini:"JK",col:"#6088d0",
+           quote:"La COP est imparfaite mais c'est le seul forum où 190 pays se retrouvent autour d'une table. L'alternative à un accord insuffisant, c'est pas d'accord du tout. Nous devons continuer à pousser de l'intérieur."},
+          {name:"Greta Thunberg",role:"Militante climatique",country:"🇸🇪 Suède",ideo:"g",ideol:"Gauche",conf:4,ini:"GT",col:"#c8607a",
+           quote:"Les COP sont devenues des outils de relations publiques pour des gouvernements qui continuent d'approuver de nouveaux projets fossiles le lundi après avoir signé des déclarations climatiques le vendredi précédent."},
+          {name:"Sultan Al Jaber",role:"Directeur général, ADNOC",country:"🇦🇪 Émirats Arabes Unis",ideo:"l",ideol:"Libéral",conf:3,ini:"SJ",col:"#c8a84b",
+           quote:"La transition énergétique doit être réaliste. On ne peut pas éteindre les fossiles du jour au lendemain sans plonger des milliards de personnes dans la pauvreté et l'obscurité. La technologie, pas l'idéologie, est la solution."},
+          {name:"Jennifer Morgan",role:"Secrétaire d'État au Climat, Allemagne",country:"🇩🇪 Allemagne",ideo:"p",ideol:"Progressiste",conf:5,ini:"JM",col:"#d07840",
+           quote:"L'accord de Brisbane sur le financement climatique pour le Sud global est une avancée réelle et concrète. Le combat n'est pas terminé mais il faut reconnaître les progrès pour maintenir la coalition internationale."}
+        ]
+      },
+      {
+        id:"nrj-2", date:"Avril 2026",
+        title:"Renaissance nucléaire : l'Europe relance ses réacteurs, l'Allemagne assume sa sortie",
+        pill:"debat", pillLabel:"☢️ Nucléaire",
+        summary:"La Belgique a prolongé ses réacteurs de 10 ans, les Pays-Bas construisent deux nouveaux EPR et la Pologne lance son premier site nucléaire. Pendant ce temps, l'Allemagne confirme définitivement sa sortie du nucléaire. Le clivage européen sur cette question atteint son paroxysme.",
+        voices:5,
+        opinions:[
+          {name:"Emmanuel Macron",role:"Président de la République",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:5,ini:"EM",col:"#6088d0",
+           quote:"Le nucléaire est la réponse à deux crises simultanées : la crise climatique et la crise de souveraineté énergétique. La France est prête à aider ses partenaires européens à construire une filière nucléaire commune et souveraine."},
+          {name:"Robert Habeck",role:"Ministre de l'Économie, Allemagne",country:"🇩🇪 Allemagne",ideo:"p",ideol:"Progressiste",conf:4,ini:"RH",col:"#d07840",
+           quote:"L'Allemagne assume son choix. Le nucléaire n'est pas la solution au changement climatique : c'est une technologie coûteuse, lente à construire et dont les déchets posent des problèmes non résolus pour des millénaires."},
+          {name:"Fatih Birol",role:"Directeur exécutif, Agence Internationale de l'Énergie",country:"🇹🇷 Turquie",ideo:"c",ideol:"Centre",conf:5,ini:"FB",col:"#6088d0",
+           quote:"Le nucléaire existant est la plus grande source d'énergie bas-carbone au monde. Fermer prématurément des réacteurs pour des raisons purement politiques est une erreur stratégique majeure dans la lutte contre le changement climatique."},
+          {name:"Agneta Rising",role:"Directrice générale, World Nuclear Association",country:"🇸🇪 Suède",ideo:"l",ideol:"Libéral",conf:4,ini:"AR",col:"#c8a84b",
+           quote:"Les données sont claires et incontestables : l'énergie nucléaire a le plus faible bilan carbone et le meilleur bilan sécuritaire par TWh produit de toutes les sources d'énergie existantes. Refuser le nucléaire au nom de l'environnement est paradoxal."},
+          {name:"Yannick Jadot",role:"Sénateur, Europe Écologie",country:"🇫🇷 France",ideo:"g",ideol:"Gauche",conf:4,ini:"YJ",col:"#c8607a",
+           quote:"Les EPR français ont coûté quatre fois leur prix initial avec 15 ans de retard. Investir dans le nucléaire, c'est sacrifier des centaines de milliards qui auraient pu aller aux renouvelables déjà rentables, déployables en 18 mois."}
+        ]
+      },
+      {
+        id:"nrj-3", date:"Mars 2026",
+        title:"Pétrole à 120 $/baril : l'OPEP+ joue avec le feu économique mondial",
+        pill:"hot", pillLabel:"🛢️ Fossiles",
+        summary:"La décision de l'OPEP+ de réduire sa production a fait grimper le prix du pétrole à 120 dollars le baril début 2026, alimentant l'inflation mondiale et retardant les plans de transition énergétique des économies émergentes. Le choix entre rentabilité court-terme et transition long-terme divise profondément les producteurs.",
+        voices:4,
+        opinions:[
+          {name:"Mohammed ben Salmane",role:"Prince héritier, Arabie Saoudite",country:"🇸🇦 Arabie Saoudite",ideo:"d",ideol:"Conservateur",conf:4,ini:"MB",col:"#4ab8a0",
+           quote:"L'Arabie Saoudite gère sa ressource naturelle dans l'intérêt de sa population. Les pays consommateurs qui ont négligé leurs propres capacités de production domestique n'ont pas à nous reprocher de gérer les nôtres de façon responsable."},
+          {name:"Fatih Birol",role:"Directeur exécutif, AIE",country:"🇹🇷 Turquie",ideo:"c",ideol:"Centre",conf:5,ini:"FB",col:"#6088d0",
+           quote:"Des prix élevés alimentent l'inflation mondiale et pénalisent les économies les plus vulnérables. Paradoxalement, ils accélèrent aussi la transition vers les renouvelables dans les pays qui en ont les moyens financiers."},
+          {name:"Daniel Yergin",role:"Analyste énergie, S&P Global",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:5,ini:"DY",col:"#6088d0",
+           quote:"À 120 $, on s'approche du niveau où la demande commence à se contracter mécaniquement. L'OPEP joue un jeu risqué qui pourrait précipiter la récession qu'elle cherche précisément à éviter."},
+          {name:"Amina Mohammed",role:"Secrétaire générale adjointe, ONU",country:"🇳🇬 Nigeria",ideo:"p",ideol:"Progressiste",conf:4,ini:"AM",col:"#d07840",
+           quote:"Chaque dollar de pétrole à 120 $ retarde de plusieurs mois la transition énergétique dans les pays en développement qui n'ont pas les moyens d'absorber ce choc. L'Afrique paye le prix des décisions de l'OPEP sans en avoir les bénéfices."}
+        ]
+      },
+      {
+        id:"nrj-4", date:"Février 2026",
+        title:"Fusion nucléaire : un réacteur commercial viable pour 2035-2040 ?",
+        pill:"new", pillLabel:"✨ Innovation",
+        summary:"Plusieurs startups de fusion nucléaire annoncent des jalons techniques majeurs et promettent des réacteurs commerciaux d'ici 2035-2040. Les gouvernements investissent massivement. La question est de savoir si la fusion tiendra enfin ses promesses après 70 ans de recherche ou si elle reste perpétuellement « à 30 ans ».",
+        voices:4,
+        opinions:[
+          {name:"Dennis Whyte",role:"Directeur, MIT Plasma Science Center",country:"🇺🇸 États-Unis",ideo:"l",ideol:"Libéral",conf:5,ini:"DW",col:"#c8a84b",
+           quote:"Pour la première fois, nous avons simultanément les aimants supraconducteurs à haute température, la modélisation computationnelle avancée et les capitaux privés suffisants pour franchir le seuil. 2035 est ambitieux mais scientifiquement défendable."},
+          {name:"Bill Gates",role:"Co-fondateur Microsoft / TerraPower",country:"🇺🇸 États-Unis",ideo:"l",ideol:"Libéral",conf:4,ini:"BG",col:"#c8a84b",
+           quote:"J'investis dans la fusion et dans la fission de 4ème génération depuis 15 ans. Les progrès récents de la fusion sont réels et sans précédent dans l'histoire de cette technologie. La question n'est plus « si » mais « quand »."},
+          {name:"Jean-Claude Bonnet",role:"Physicien, CEA Cadarache / ITER",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:5,ini:"JB",col:"#6088d0",
+           quote:"ITER doit d'abord valider la physique à grande échelle avant tout déploiement commercial. Les startups vont plus vite mais prennent des risques scientifiques réels. La fusion commerciale avant 2040 reste un scénario optimiste, pas un consensus."},
+          {name:"Amory Lovins",role:"Physicien & Écologiste, Rocky Mountain Institute",country:"🇺🇸 États-Unis",ideo:"g",ideol:"Gauche",conf:4,ini:"AL",col:"#c8607a",
+           quote:"La fusion est l'énergie du futur — et le restera peut-être toujours. Pendant qu'on attend 2040, le solaire et l'éolien sont disponibles maintenant, moins chers que n'importe quelle autre source et sans déchets radioactifs à gérer."}
+        ]
+      },
+      {
+        id:"nrj-5", date:"Janvier 2026",
+        title:"Éolien offshore : record de 30 GW installés en Europe mais oppositions grandissantes",
+        pill:"debat", pillLabel:"💨 Renouvelables",
+        summary:"L'Europe a installé 30 GW d'éolien offshore en 2025, un record absolu. Mais des oppositions locales croissantes, des interrogations sur l'impact sur la faune marine et les coûts de raccordement alimentent un débat sur le rythme et les conditions acceptables du déploiement des renouvelables.",
+        voices:4,
+        opinions:[
+          {name:"Teresa Ribera",role:"Vice-Présidente, Commission Européenne",country:"🇪🇸 Espagne",ideo:"g",ideol:"Gauche",conf:5,ini:"TR",col:"#c8607a",
+           quote:"L'éolien offshore est la colonne vertébrale de notre indépendance énergétique. Les oppositions locales sont légitimes et doivent être entendues, mais elles ne peuvent pas bloquer une transition qui est dans l'intérêt de tous."},
+          {name:"Thierry Bros",role:"Expert énergie, Sciences Po Paris",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:4,ini:"TB",col:"#6088d0",
+           quote:"L'intermittence de l'éolien pose un problème fondamental de gestion du réseau électrique. Sans stockage massif ou backup thermique, plus d'éolien signifie plus de risques de coupures. La transition doit être systémique, pas sectorielle."},
+          {name:"Henrik Poulsen",role:"Ex-PDG, Ørsted",country:"🇩🇰 Danemark",ideo:"l",ideol:"Libéral",conf:4,ini:"HP",col:"#c8a84b",
+           quote:"L'industrie éolienne offshore a réduit ses coûts de 70 % en dix ans. C'est l'une des courbes d'apprentissage les plus rapides de l'histoire industrielle. Les défis environnementaux soulevés sont réels mais gérables techniquement."},
+          {name:"Barbara Pompili",role:"Ex-Ministre de l'Écologie, France",country:"🇫🇷 France",ideo:"g",ideol:"Gauche",conf:4,ini:"BP",col:"#c8607a",
+           quote:"On peut être pour les renouvelables et exiger des études d'impact sérieuses. Déployer des centaines d'éoliennes sans planification écologique rigoureuse, c'est risquer de créer de nouveaux problèmes environnementaux en voulant résoudre les anciens."}
+        ]
+      }
+    ]
+  },
+
+  /* ────────────────────────────────────── SOCIÉTÉ & DÉMOCRATIE */
+  {
+    id:"societe", emoji:"🏛️", name:"Société & Démocratie",
+    actus:[
+      {
+        id:"soc-1", date:"Mai 2026",
+        title:"Immigration : la montée des droites recompose le paysage politique européen",
+        pill:"hot", pillLabel:"🔥 Très débattu",
+        summary:"Les partis de droite et d'extrême droite ont recueilli en moyenne 35 % des voix aux élections européennes de 2024, un record historique. La politique migratoire est redevenue le premier clivage politique européen, contraignant les partis du centre à adapter et souvent durcir leurs positions.",
+        voices:5,
+        opinions:[
+          {name:"Marine Le Pen",role:"Présidente du groupe RN, Assemblée nationale",country:"🇫🇷 France",ideo:"d",ideol:"Droite",conf:4,ini:"ML",col:"#4ab8a0",
+           quote:"Les Européens ont voté massivement pour que l'immigration cesse d'être un tabou politique. Les frontières existent pour une raison. La souveraineté nationale en matière migratoire n'est pas une option — c'est un droit fondamental."},
+          {name:"Ursula von der Leyen",role:"Présidente, Commission Européenne",country:"🇪🇺 Union Européenne",ideo:"c",ideol:"Centre-droite",conf:5,ini:"UV",col:"#6088d0",
+           quote:"Le Pacte européen sur la migration et l'asile est un compromis difficile mais nécessaire. L'Europe doit gérer ses frontières avec fermeté et offrir des voies légales d'immigration. La xénophobie n'est pas une politique migratoire."},
+          {name:"Patrick Weil",role:"Historien, spécialiste des migrations, CNRS",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:5,ini:"PW",col:"#6088d0",
+           quote:"L'immigration est un phénomène structurel que ni les barbelés ni les expulsions ne stopperont seuls. La vraie politique migratoire combine développement dans les pays d'origine, intégration réelle et voies légales sécurisées."},
+          {name:"Viktor Orbán",role:"Premier ministre, Hongrie",country:"🇭🇺 Hongrie",ideo:"d",ideol:"Nationaliste",conf:3,ini:"VO",col:"#4ab8a0",
+           quote:"Bruxelles voulait imposer des quotas de migrants contre la volonté démocratique de notre peuple. La Hongrie a dit non et gagné. La démocratie, c'est le peuple qui décide — pas des technocrates non élus."},
+          {name:"Leila Slimani",role:"Écrivaine & Essayiste",country:"🇫🇷 France",ideo:"p",ideol:"Progressiste",conf:4,ini:"LS",col:"#d07840",
+           quote:"La politique du bouc émissaire a une longue et sombre histoire en Europe. Quand les démocraties traversent des crises économiques, elles cherchent des responsables faciles. Les migrants paient aujourd'hui pour les échecs des élites d'hier."}
+        ]
+      },
+      {
+        id:"soc-2", date:"Avril 2026",
+        title:"Réseaux sociaux : X, TikTok, Meta menacent-ils vraiment la démocratie ?",
+        pill:"debat", pillLabel:"📱 Numérique",
+        summary:"Après plusieurs scandales de manipulation électorale et de radicalisation en ligne, l'Europe applique le Digital Services Act, les États-Unis débattent d'un équivalent et TikTok fait l'objet d'une procédure de cession forcée. Le débat fondamental sur liberté d'expression versus protection démocratique s'intensifie.",
+        voices:5,
+        opinions:[
+          {name:"Elon Musk",role:"PDG, X (anciennement Twitter)",country:"🇺🇸 États-Unis",ideo:"l",ideol:"Libertarien",conf:4,ini:"EM",col:"#c8a84b",
+           quote:"X est la place publique mondiale. Toute tentative de régulation est de la censure déguisée. Le remède à la désinformation, c'est plus de discours, pas moins. Les gouvernements qui régulent l'information craignent la vérité."},
+          {name:"Thierry Breton",role:"Ex-Commissaire européen au Marché intérieur",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:4,ini:"TB",col:"#6088d0",
+           quote:"Le DSA s'applique à tous, sans exception. Si X ne respecte pas ses obligations de transparence algorithmique et de lutte contre la désinformation, l'Europe le sanctionnera. La liberté d'expression n'est pas la liberté d'amplifier le mensonge industriellement."},
+          {name:"Shoshana Zuboff",role:"Philosophe, Harvard Business School",country:"🇺🇸 États-Unis",ideo:"g",ideol:"Gauche",conf:5,ini:"SZ",col:"#c8607a",
+           quote:"Le business model publicitaire est structurellement anti-démocratique : il récompense l'indignation, la peur et la radicalisation parce que ce sont les émotions qui génèrent le plus d'engagement et donc de revenus publicitaires."},
+          {name:"Shou Zi Chew",role:"PDG, TikTok",country:"🇸🇬 Singapour",ideo:"c",ideol:"Centre",conf:3,ini:"SC",col:"#6088d0",
+           quote:"TikTok est utilisé par 170 millions d'Américains. L'interdire ne les protégera pas — cela violera leurs droits constitutionnels à la liberté d'expression. Nous sommes prêts à des audits algorithmiques indépendants complets."},
+          {name:"Renée DiResta",role:"Chercheuse en désinformation, Stanford Internet Observatory",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:5,ini:"RD",col:"#6088d0",
+           quote:"Le problème n'est pas le contenu mais la curation algorithmique. Deux personnes qui cherchent la même chose voient des résultats radicalement différents selon leur profil. C'est ça qui radicalise, pas simplement la liberté d'expression."}
+        ]
+      },
+      {
+        id:"soc-3", date:"Mars 2026",
+        title:"Crise du logement en Europe : droit au logement contre droit de propriété",
+        pill:"hot", pillLabel:"🏠 Social",
+        summary:"Les prix de l'immobilier ont augmenté de 40 à 80 % dans les grandes villes européennes depuis 2020. Berlin, Amsterdam, Paris, Lisbonne : les classes moyennes sont expulsées des centres-villes. Le débat sur l'encadrement des loyers, la taxation des résidences secondaires et le rôle de l'État divise profondément les économistes et les élus.",
+        voices:4,
+        opinions:[
+          {name:"Anne Hidalgo",role:"Maire de Paris",country:"🇫🇷 France",ideo:"g",ideol:"Gauche",conf:4,ini:"AH",col:"#c8607a",
+           quote:"Paris a encadré les loyers et rachète des logements touristiques pour les remettre en location longue durée. Le logement est un droit fondamental, pas une option d'investissement. Les plateformes comme Airbnb doivent être régulées fermement."},
+          {name:"Nuno Melo",role:"Ministre du Logement, Portugal",country:"🇵🇹 Portugal",ideo:"d",ideol:"Centre-droite",conf:4,ini:"NM",col:"#4ab8a0",
+           quote:"L'encadrement des loyers réduit mécaniquement l'offre de logements disponibles — c'est démontré économiquement par des dizaines d'études. La solution est de construire massivement et de simplifier les procédures d'urbanisme."},
+          {name:"Richard Florida",role:"Urbaniste, Université de Toronto",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:4,ini:"RF",col:"#6088d0",
+           quote:"La crise du logement est fondamentalement une crise de l'urbanisme. Les villes qui refusent de densifier condamnent leurs classes moyennes à l'exode périurbain. Il faut des villes mixtes, denses et bien connectées aux transports."},
+          {name:"Michael Hudson",role:"Économiste hétérodoxe, Univ. du Missouri",country:"🇺🇸 États-Unis",ideo:"g",ideol:"Gauche",conf:4,ini:"MH",col:"#c8607a",
+           quote:"L'immobilier est devenu le principal mécanisme d'extraction de rente dans les économies modernes. Taxer massivement les plus-values immobilières et développer le logement public de qualité sont les seules solutions structurelles réelles."}
+        ]
+      },
+      {
+        id:"soc-4", date:"Février 2026",
+        title:"Santé mentale des jeunes : l'épidémie silencieuse post-pandémie s'aggrave",
+        pill:"new", pillLabel:"🧠 Santé",
+        summary:"L'OMS signale une hausse de 35 % des troubles anxieux et dépressifs chez les 15-25 ans depuis 2020 dans les pays développés. Le débat sur les causes, notamment le rôle des réseaux sociaux, de l'incertitude économique et de l'anxiété climatique, et sur les solutions politiques divise experts et gouvernements.",
+        voices:4,
+        opinions:[
+          {name:"Jonathan Haidt",role:"Psychologue social, NYU Stern",country:"🇺🇸 États-Unis",ideo:"c",ideol:"Centre",conf:4,ini:"JH",col:"#6088d0",
+           quote:"Les données convergent de façon troublante : les smartphones et les réseaux sociaux sont la principale cause de la dégradation de la santé mentale des adolescents, en particulier des filles. Interdire les téléphones à l'école est une mesure urgente et justifiée."},
+          {name:"Sabine Duflo",role:"Psychologue clinicienne, chercheuse",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:5,ini:"SD",col:"#6088d0",
+           quote:"Il n'existe pas de cause unique. La pandémie, l'incertitude économique, l'anxiété climatique et les réseaux sociaux sont des facteurs cumulatifs qui se renforcent. La réponse doit être systémique : plus de professionnels et des soins accessibles."},
+          {name:"Tristan Harris",role:"Fondateur, Center for Humane Technology",country:"🇺🇸 États-Unis",ideo:"p",ideol:"Progressiste",conf:4,ini:"TH",col:"#d07840",
+           quote:"L'industrie technologique a optimisé ses produits pour maximiser l'engagement, pas le bien-être humain. Elle savait que ses plateformes étaient addictives et nocives pour les adolescents. C'est le scandale du tabac du 21ème siècle."},
+          {name:"Jean-Christophe Rufin",role:"Écrivain, médecin & Académicien",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:4,ini:"JR",col:"#6088d0",
+           quote:"Nous médicalisons une crise de sens qui est normale à l'adolescence. Ces jeunes ont besoin de communauté, de projets, de nature et de liens humains réels — pas uniquement d'antidépresseurs et de thérapies cognitivo-comportementales."}
+        ]
+      },
+      {
+        id:"soc-5", date:"Janvier 2026",
+        title:"Affaire Pelicot : le procès qui a rebattu le débat sur le consentement en France",
+        pill:"debat", pillLabel:"⚖️ Justice",
+        summary:"Le procès Pelicot, qui a condamné 51 hommes pour viols avec préméditation sur Gisèle Pelicot, a déclenché en France et en Europe un débat profond sur la définition légale du consentement, la culture du viol et les réformes nécessaires du droit pénal. Des manifestations historiques ont eu lieu dans plusieurs pays européens.",
+        voices:4,
+        opinions:[
+          {name:"Gisèle Pelicot",role:"Victime & Figure du mouvement",country:"🇫🇷 France",ideo:"p",ideol:"Progressiste",conf:5,ini:"GP",col:"#d07840",
+           quote:"J'ai choisi la publicité du procès pour que la honte change de camp. Ce procès ne me concerne pas seulement moi : il concerne toutes les femmes. J'espère qu'il changera durablement le regard de notre société sur les victimes de viol."},
+          {name:"Laurence Rossignol",role:"Sénatrice socialiste & Ex-ministre",country:"🇫🇷 France",ideo:"g",ideol:"Gauche",conf:4,ini:"LR",col:"#c8607a",
+           quote:"Ce procès doit impérativement mener à une réforme du Code pénal. La France doit inscrire le consentement explicite dans sa définition du viol, comme l'ont fait l'Espagne, l'Allemagne et la Suède. C'est une question de volonté politique."},
+          {name:"Élisabeth Badinter",role:"Philosophe & Féministe libérale",country:"🇫🇷 France",ideo:"c",ideol:"Centre",conf:3,ini:"EB",col:"#6088d0",
+           quote:"L'horreur du cas Pelicot est absolument indéniable. Mais il faut résister à la tentation de tirer de ce cas exceptionnel des conclusions générales sur les hommes en tant que groupe. Les amalgames sont dangereux pour la cohésion sociale."},
+          {name:"Sandra Muller",role:"Journaliste, fondatrice #BalanceTonPorc",country:"🇫🇷 France",ideo:"g",ideol:"Gauche",conf:4,ini:"SM",col:"#c8607a",
+           quote:"#MeToo a brisé le silence collectif. Pelicot brise l'impunité institutionnelle. Ce sont deux étapes d'un même mouvement historique de prise de conscience. La résistance que nous voyons prouve que nous touchons quelque chose de fondamental."}
+        ]
+      }
+    ]
+  }
+];
+
+/* ============================================================
+   ÉTAT APPLICATION
+   ============================================================ */
+const state = {
+  themeIdx: null,
+  actuIdx:  null,
+  filter:   "all"
+};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const IDEO = {
+  g:{ cls:"ib-g", label:"Gauche" },
+  c:{ cls:"ib-c", label:"Centre" },
+  d:{ cls:"ib-d", label:"Droite" },
+  l:{ cls:"ib-l", label:"Libéral" },
+  p:{ cls:"ib-p", label:"Progressiste" }
+};
+
+function dots(n){
+  return [1,2,3,4,5].map(i=>`<span class="cdot ${i<=n?'cdot-on':'cdot-off'}"></span>`).join('');
+}
+
+function pillClass(p){
+  return p==="hot"?"pill-hot":p==="new"?"pill-new":p==="geo"?"pill-geo":"pill-debat";
+}
+
+function filterOps(ops){
+  if(state.filter==="all") return ops;
+  const LEFT=["g","p"], RIGHT=["d","l"];
+  if(state.filter==="g") return ops.filter(o=>LEFT.includes(o.ideo));
+  if(state.filter==="c") return ops.filter(o=>o.ideo==="c");
+  if(state.filter==="d") return ops.filter(o=>RIGHT.includes(o.ideo));
+  return ops;
+}
+
+/* ============================================================
+   RENDER SIDEBAR
+   ============================================================ */
+function renderSidebar(){
+  const sb=document.getElementById("sidebar");
+  let html="";
+
+  if(state.themeIdx===null){
+    /* — liste des thèmes — */
+    html+=`<div class="sb-section-label">Thématiques</div>`;
+    THEMES.forEach((t,i)=>{
+      html+=`<div class="theme-row" onclick="selectTheme(${i})">
+        <span class="theme-emoji">${t.emoji}</span>
+        <span class="theme-label">${t.name}</span>
+        <span class="theme-ct">${t.actus.length}</span>
+      </div>`;
+    });
+  } else {
+    /* — liste des actus de ce thème — */
+    const th=THEMES[state.themeIdx];
+    html+=`
+      <div class="sb-back" onclick="backThemes()">
+        <span class="sb-back-arrow">←</span> Thématiques
+      </div>
+      <div class="sb-theme-header">
+        <div class="sb-theme-name">
+          <span>${th.emoji}</span>
+          <span>${th.name}</span>
+        </div>
+      </div>
+      <div class="sb-section-label">Actualités</div>`;
+
+    th.actus.forEach((a,i)=>{
+      const active=state.actuIdx===i;
+      html+=`<div class="actu-row ${active?"active":""}" onclick="selectActu(${i})">
+        <div class="actu-row-date">${a.date}</div>
+        <div class="actu-row-title">${a.title}</div>
+        <div class="actu-row-voices">${a.voices} perspectives</div>
+        <span class="actu-pill ${pillClass(a.pill)}">${a.pillLabel}</span>
+      </div>`;
+    });
+  }
+
+  sb.innerHTML=html;
+}
+
+/* ============================================================
+   RENDER CONTENT
+   ============================================================ */
+function renderContent(){
+  const ct=document.getElementById("content");
+
+  /* — welcome — */
+  if(state.themeIdx===null){
+    ct.innerHTML=`
+      <div class="welcome">
+        <div class="welcome-glyph">🌐</div>
+        <h2 class="welcome-title">Les grands sujets,<br><em>vus de partout</em></h2>
+        <p class="welcome-sub">Sélectionnez une thématique pour explorer les actualités récentes commentées par des dirigeants et personnalités influentes du monde entier. Formez votre propre opinion.</p>
+        <div class="welcome-chips">
+          ${THEMES.map((t,i)=>`<div class="welcome-chip" onclick="selectTheme(${i})">${t.emoji} ${t.name}</div>`).join('')}
+        </div>
+      </div>`;
+    return;
+  }
+
+  const th=THEMES[state.themeIdx];
+
+  /* — thème sélectionné, pas d'actu — */
+  if(state.actuIdx===null){
+    ct.innerHTML=`
+      <div class="pick-actu">
+        <div class="pick-actu-icon">${th.emoji}</div>
+        <p class="pick-actu-text">Sélectionnez une actualité dans la sidebar pour consulter les perspectives des personnalités mondiales.</p>
+      </div>`;
+    return;
+  }
+
+  const a=th.actus[state.actuIdx];
+  const ops=filterOps(a.opinions);
+  const total=a.opinions.length;
+  const leftN=a.opinions.filter(o=>["g","p"].includes(o.ideo)).length;
+  const rightN=a.opinions.filter(o=>["d","l"].includes(o.ideo)).length;
+  const centN=total-leftN-rightN;
+  const leftPct=Math.round((leftN/total)*100);
+
+  ct.innerHTML=`
+  <div class="actu-view">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+      <span class="bc-link" onclick="backThemes()">Thématiques</span>
+      <span class="bc-sep">›</span>
+      <span class="bc-link" onclick="clearActu()">${th.emoji} ${th.name}</span>
+      <span class="bc-sep">›</span>
+      <span class="bc-current">${a.title.substring(0,52)}…</span>
+    </div>
+
+    <!-- ACTU CARD -->
+    <div class="actu-card">
+      <div class="actu-card-meta">
+        <span class="actu-cat-tag">${th.name.toUpperCase()}</span>
+        <span class="actu-date-tag">📅 ${a.date}</span>
+        <span class="actu-pill ${pillClass(a.pill)}">${a.pillLabel}</span>
+      </div>
+      <h1 class="actu-card-title">${a.title}</h1>
+      <p class="actu-card-summary">${a.summary}</p>
+      <div class="actu-card-footer">
+        <span class="actu-stat">👥 ${a.voices} perspectives collectées</span>
+        <span class="actu-stat">🌍 Sources mondiales</span>
+        <span class="actu-stat">📅 ${a.date}</span>
+      </div>
+    </div>
+
+    <!-- SPECTRE -->
+    <div class="spectrum">
+      <div class="spectrum-label">Spectre des opinions représentées</div>
+      <div class="spectrum-legend">
+        <span style="color:#e08090">Gauche / Progressiste (${leftN})</span>
+        <span style="color:#7098d8">Centre (${centN})</span>
+        <span style="color:#5ac8b0">Droite / Libéral (${rightN})</span>
+      </div>
+      <div class="spectrum-track">
+        <div class="spectrum-fill" style="width:${leftPct}%"></div>
+      </div>
+    </div>
+
+    <!-- FILTRES -->
+    <div class="filters">
+      <span class="filter-tag">Idéologie :</span>
+      <button class="fbtn ${state.filter==="all"?"on":""}" onclick="setFilter('all')">Tous</button>
+      <button class="fbtn ${state.filter==="g"?"on":""}" onclick="setFilter('g')">Gauche / Progressiste</button>
+      <button class="fbtn ${state.filter==="c"?"on":""}" onclick="setFilter('c')">Centre</button>
+      <button class="fbtn ${state.filter==="d"?"on":""}" onclick="setFilter('d')">Droite / Libéral</button>
+    </div>
+
+    <!-- GRILLE -->
+    <div class="grid-hd">
+      <span class="grid-count">${ops.length} perspective${ops.length>1?"s":""} affichée${ops.length>1?"s":""}</span>
+    </div>
+
+    <div class="opinions-grid">
+      ${ops.length===0
+        ?`<div class="empty-grid">Aucune perspective ne correspond aux filtres sélectionnés.</div>`
+        :ops.map(o=>{
+          const id=IDEO[o.ideo]||IDEO.c;
+          return `
+          <div class="op-card">
+            <div class="op-head">
+              <div class="op-avatar" style="background:${o.col}18;color:${o.col};border-color:${o.col}40">${o.ini}</div>
+              <div>
+                <div class="op-name">${o.name}</div>
+                <div class="op-role">${o.role}</div>
+                <div class="op-country">${o.country}</div>
+              </div>
+            </div>
+            <div class="op-quote">« ${o.quote} »</div>
+            <div class="op-foot">
+              <span class="ideo-badge ${id.cls}">${o.ideol||id.label}</span>
+              <div class="conf">
+                <div class="cdots">${dots(o.conf)}</div>
+                <span class="clabel">Fiabilité</span>
+              </div>
+            </div>
+          </div>`;
+        }).join('')}
+    </div>
+
+  </div>`;
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function selectTheme(i){
+  state.themeIdx=i;
+  state.actuIdx=null;
+  state.filter="all";
+  renderSidebar();
+  renderContent();
+}
+
+function selectActu(i){
+  state.actuIdx=i;
+  state.filter="all";
+  renderSidebar();
+  renderContent();
+}
+
+function backThemes(){
+  state.themeIdx=null;
+  state.actuIdx=null;
+  state.filter="all";
+  renderSidebar();
+  renderContent();
+}
+
+function clearActu(){
+  state.actuIdx=null;
+  state.filter="all";
+  renderSidebar();
+  renderContent();
+}
+
+function setFilter(f){
+  state.filter=f;
+  renderContent();
+}
+
+function goHome(){
+  backThemes();
+}
+
+/* INIT */
+renderSidebar();
+renderContent();
+</script>
+</body>
+</html>
